@@ -2,11 +2,12 @@ generator client {
   provider = "prisma-client-js"
 }
 
-// Local development defaults to SQLite (zero-setup).
-// To switch to PostgreSQL / Supabase in production, change provider to "postgresql"
-// and set DATABASE_URL in your environment.
+// PostgreSQL database (Vercel Postgres / Neon / Supabase).
+// Set DATABASE_URL in your environment (and .env / .env.local).
+// If using a transaction pooler (e.g. Supabase pooler port 6543), you may also
+// add: directUrl = env("DIRECT_URL")
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
