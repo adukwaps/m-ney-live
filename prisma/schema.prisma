@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Local development defaults to SQLite (zero-setup).
+// To switch to PostgreSQL / Supabase in production, change provider to "postgresql"
+// and set DATABASE_URL in your environment.
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model TicketTier {
+  id             String      @id
+  slug           String      @unique
+  name           String
+  description    String
+  perks          String      // JSON string array of perks
+  priceGhs       Int
+  totalSlots     Int
+  remainingSlots Int
+  badge          String?
+  accentColor    String
+  sortOrder      Int
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  orderItems     OrderItem[]
+  tickets        Ticket[]
+}
+
+model Order {
+  id                    String      @id @default(cuid())
+  reference             String      @unique
+  fullName              String
+  email                 String
+  phone                 String
+  status                String      @default("pending") // pending | paid | failed
+  totalAmountGhs        Int
+  totalAmountPesewas    Int
+  currency              String      @default("GHS")
+  paystackAccessCode    String?
+  paystackTransactionId String?
+  paymentChannel        String?
+  emailSent             Boolean     @default(false)
+  emailSentAt           DateTime?
+  paidAt                DateTime?
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+  items                 OrderItem[]
+  tickets               Ticket[]
+
+  @@index([status])
+  @@index([email])
+}
+
+model OrderItem {
+  id           String     @id @default(cuid())
+  orderId      String
+  tierId       String
+  tierName     String
+  unitPriceGhs Int
+  quantity     Int
+  order        Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  tier         TicketTier @relation(fields: [tierId], references: [id])
+
+  @@index([orderId])
+  @@index([tierId])
+}
+
+model Ticket {
+  id            String     @id @default(cuid())
+  ticketCode    String     @unique
+  qrPayload     String
+  orderId       String
+  tierId        String
+  tierName      String
+  attendeeName  String
+  attendeeEmail String
+  attendeePhone String
+  qrDataUrl     String
+  checkedIn     Boolean    @default(false)
+  checkedInAt   DateTime?
+  checkedInBy   String?
+  createdAt     DateTime   @default(now())
+  order         Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  tier          TicketTier @relation(fields: [tierId], references: [id])
+
+  @@index([orderId])
+  @@index([tierId])
+  @@index([checkedIn])
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none" role="img" aria-label="El Wak Sports Stadium wireframe background">
+  <defs>
+    <radialGradient id="stageGlow" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#0B1228" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#050507" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="acidPulse" cx="50%" cy="50%" r="35%">
+      <stop offset="0%" stop-color="#CCFF00" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#050507" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="720" fill="#050507"/>
+  <rect width="1200" height="720" fill="url(#grid)"/>
+  <rect width="1200" height="720" fill="url(#stageGlow)"/>
+  <rect width="1200" height="720" fill="url(#acidPulse)"/>
+  <!-- Stadium concentric oval rings -->
+  <ellipse cx="600" cy="370" rx="510" ry="260" stroke="#9CA3AF" stroke-opacity="0.22" stroke-width="1.5"/>
+  <ellipse cx="600" cy="370" rx="440" ry="215" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="10 8"/>
+  <ellipse cx="600" cy="370" rx="355" ry="165" stroke="#CCFF00" stroke-opacity="0.4" stroke-width="1.5"/>
+  <ellipse cx="600" cy="370" rx="260" ry="118" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1"/>
+  <!-- Crosshairs -->
+  <line x1="60" y1="370" x2="1140" y2="370" stroke="#CCFF00" stroke-opacity="0.16" stroke-width="1"/>
+  <line x1="600" y1="70" x2="600" y2="670" stroke="#CCFF00" stroke-opacity="0.16" stroke-width="1"/>
+  <!-- Main Stage Marker -->
+  <rect x="520" y="218" width="160" height="44" fill="#090D16" stroke="#CCFF00" stroke-width="2"/>
+  <text x="600" y="245" text-anchor="middle" fill="#CCFF00" font-family="monospace" font-size="14" font-weight="700" letter-spacing="4">MAIN STAGE</text>
+  <!-- Zones -->
+  <text x="600" y="318" text-anchor="middle" fill="#E5E7EB" font-family="monospace" font-size="13" letter-spacing="5" opacity="0.75">DIAMOND PIT</text>
+  <text x="600" y="388" text-anchor="middle" fill="#93C5FD" font-family="monospace" font-size="13" letter-spacing="5" opacity="0.7">VIP ELEVATED ZONE</text>
+  <text x="600" y="458" text-anchor="middle" fill="#9CA3AF" font-family="monospace" font-size="12" letter-spacing="4" opacity="0.6">REGULAR + EARLY BIRD FLOOR</text>
+  <!-- Coordinate Stamps -->
+  <text x="48" y="48" fill="#CCFF00" font-family="monospace" font-size="12" letter-spacing="3" opacity="0.65">5.5913° N, 0.1670° W // EL WAK STADIUM</text>
+  <text x="1152" y="688" text-anchor="end" fill="#9CA3AF" font-family="monospace" font-size="12" letter-spacing="2" opacity="0.5">REPLACE WITH /public/images/venue-bg.jpg</text>
+</svg>

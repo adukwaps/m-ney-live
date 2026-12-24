@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #050507;
+  --color-carbon: #0c0c10;
+  --color-graphite: #15171e;
+  --color-acid: #ccff00;
+  --color-acid-dim: #9dcc00;
+  --color-cobalt: #2563eb;
+  --color-cobalt-bright: #3b82f6;
+  --color-chrome: #dce2ec;
+  --color-chrome-muted: #8b95a5;
+  --font-display: var(--font-unbounded), var(--font-syne), system-ui, sans-serif;
+  --font-heading: var(--font-syne), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #050507;
+  color: #f4f4f6;
+}
+
+body {
+  background-color: #050507;
+  color: #f4f4f6;
+  font-family: var(--font-syne), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle Y2K scanline overlay */
+.y2k-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+  opacity: 0.26;
+}
+
+/* Metallic chrome gradient text */
+.text-chrome {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e2e8f0 24%,
+    #8b95a5 52%,
+    #f8fafc 74%,
+    #64748b 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-chrome-acid {
+  background: linear-gradient(120deg, #ffffff 0%, #ccff00 45%, #8eff00 75%, #f4f4f6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glossy metallic card border */
+.chrome-panel {
+  background: linear-gradient(160deg, rgba(22, 24, 32, 0.92) 0%, rgba(9, 10, 14, 0.96) 100%);
+  border: 1px solid rgba(220, 226, 236, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+/* Holographic iridescent shimmer for Diamond tier & passes */
+.diamond-shimmer {
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(147, 197, 253, 0.16) 28%,
+    rgba(204, 255, 0, 0.14) 55%,
+    rgba(226, 232, 240, 0.18) 80%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  background-size: 240% 240%;
+  animation: holoShift 8s ease-in-out infinite;
+}
+
+@keyframes holoShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Kinetic marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 26s linear infinite;
+}
+
+.marquee-track-slow {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 38s linear infinite reverse;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:hover .marquee-track-slow {
+  animation-play-state: paused;
+}
+
+/* Chamfered Y2K button clip */
+.clip-y2k {
+  clip-path: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px);
+}
+
+/* Barcode CSS graphic */
+.y2k-barcode {
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0px,
+    currentColor 2px,
+    transparent 2px,
+    transparent 4px,
+    currentColor 4px,
+    currentColor 5px,
+    transparent 5px,
+    transparent 9px,
+    currentColor 9px,
+    currentColor 13px,
+    transparent 13px,
+    transparent 15px,
+    currentColor 15px,
+    currentColor 16px,
+    transparent 16px,
+    transparent 19px
+  );
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(204, 255, 0, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(204, 255, 0, 0);
+  }
+}
+
+.live-pulse {
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee-track-slow,
+  .diamond-shimmer,
+  .live-pulse {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Fine scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050507;
+}
+::-webkit-scrollbar-thumb {
+  background: #272c38;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ccff00;
+}
